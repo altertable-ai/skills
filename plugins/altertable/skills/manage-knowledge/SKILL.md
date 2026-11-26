@@ -1,7 +1,7 @@
 ---
 name: manage-knowledge
 compatibility: Requires Altertable MCP server; knowledge writes require read-write access
-description: "Searches and maintains Altertable memories, knowledge entries, and repository context, and interviews users to capture business context. Use when reusable business context, definitions, or preferences should guide future agent work, or when the user wants to write down business context or teach the agent about their data."
+description: "Searches and maintains Altertable memories, knowledge entries, and repository context, and interviews users to capture business context. Use when reusable business context, definitions, or preferences should guide future agent work, when the user wants to write down business context or teach the agent about their data, or when the user asks to document or describe a table or its columns."
 metadata:
   author: Altertable
   requires: "altertable-mcp"
@@ -51,6 +51,17 @@ Use this only when the user asks to write down or update business context or to 
 4. Do not ask which tables to prefer or avoid. Point the user to marking tables Verified or Excluded in the Catalog.
 
 Then show the full draft, holding only what the user stated or confirmed, and use `ask_question` to ask whether to save it as environment knowledge. On approval, call `create_knowledge` with exactly that document, or `update_knowledge` with the full revised entry built from its current content, and share the returned `url` so they can review or edit it. If they ask for changes, revise it and ask again. A user who cannot add knowledge can pass the document to someone who can.
+
+## Document a Table
+
+Use this when the user asks to document or describe a table or its columns.
+
+1. Read the table's definition from the attached table or `get_catalog`. Describe only the table and columns that have no description, and keep every existing one.
+2. Gather evidence only for those columns: `profile_columns`, and `query_lakehouse` sparingly.
+3. Ask the user when the meaning is unclear. Leave a column out rather than guess.
+4. Write what the table or column means: grain (one row per ...), units, caveats. For a categorical column, list its allowed values; never row-level values (ids, amounts, names, free text) or personal data.
+5. Propose, never write directly. In the Altertable app, call `draft_table_descriptions` so the user reviews and applies the draft. Elsewhere, present the descriptions as a list the user can apply on the table's page in the Catalog.
+6. When the table is described by a dbt project (`draft_table_descriptions` rejects it, or the user says so), write the YAML for the user to commit to that project instead. Open a pull request only if a pull-request tool is available.
 
 ## Boundaries
 
