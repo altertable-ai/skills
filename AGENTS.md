@@ -95,6 +95,10 @@ uv run pre-commit run --all-files
     <description>Loads data into Altertable through the CLI, HTTP API, DataFrame tooling, object storage, or generated pipelines. Use for file upload, append, upsert, overwrite, bucket synchronization, or deciding between ingestion and an external catalog.</description>
   </skill>
   <skill>
+    <name>instrument-opentelemetry</name>
+    <description>Adds or repairs OpenTelemetry instrumentation in application code. Use when a Cousteau assessment or a coding request identifies gaps in trace propagation, spans, or log correlation.</description>
+  </skill>
+  <skill>
     <name>instrument-product-analytics</name>
     <description>Adds or changes Altertable Product Analytics instrumentation in application code. Use for SDK setup, event tracking, user identification, traits, consent, session reset, page or screen tracking, and identity aliasing.</description>
   </skill>

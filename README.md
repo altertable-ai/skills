@@ -59,6 +59,7 @@ Ask in plain language:
 | [build-local-data-app](plugins/altertable/skills/build-local-data-app/) | Builds and runs Altertable data apps locally with the CLI |
 | [configure-tasks](plugins/altertable/skills/configure-tasks/) | Creates and updates Altertable Tasks that run SQL, code, or AI work on a schedule |
 | [ingest-data](plugins/altertable/skills/ingest-data/) | Loads data into Altertable through the CLI, HTTP API, DataFrame tooling, object storage, or generated pipelines |
+| [instrument-opentelemetry](plugins/altertable/skills/instrument-opentelemetry/) | Adds or repairs OpenTelemetry instrumentation in application code |
 | [instrument-product-analytics](plugins/altertable/skills/instrument-product-analytics/) | Adds or changes Altertable Product Analytics instrumentation in application code |
 | [investigate-opentelemetry](plugins/altertable/skills/investigate-opentelemetry/) | Investigates OpenTelemetry logs and traces in Altertable using SQL |
 | [manage-knowledge](plugins/altertable/skills/manage-knowledge/) | Searches and maintains Altertable memories, knowledge entries, and repository context, and interviews users to capture business context |

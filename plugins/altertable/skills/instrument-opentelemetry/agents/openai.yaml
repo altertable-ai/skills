@@ -1,0 +1,3 @@
+interface:
+  display_name: "Instrument OpenTelemetry"
+  short_description: "Repair trace propagation, spans, and log correlation"
