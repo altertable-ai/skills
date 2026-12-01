@@ -96,7 +96,7 @@ uv run pre-commit run --all-files
   </skill>
   <skill>
     <name>instrument-opentelemetry</name>
-    <description>Adds or repairs OpenTelemetry instrumentation in application code. Use when a Cousteau assessment or a coding request identifies gaps in trace propagation, spans, or log correlation.</description>
+    <description>Instruments application code to send OpenTelemetry traces and correlated logs to Altertable. Use for exporter setup or when a Cousteau assessment or coding request identifies missing spans, broken trace propagation, or logs without trace context.</description>
   </skill>
   <skill>
     <name>instrument-product-analytics</name>

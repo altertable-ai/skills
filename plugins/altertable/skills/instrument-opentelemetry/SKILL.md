@@ -1,28 +1,29 @@
 ---
 name: instrument-opentelemetry
-description: "Adds or repairs OpenTelemetry instrumentation in application code. Use when a Cousteau assessment or a coding request identifies gaps in trace propagation, spans, or log correlation."
+description: "Instruments application code to send OpenTelemetry traces and correlated logs to Altertable. Use for exporter setup or when a Cousteau assessment or coding request identifies missing spans, broken trace propagation, or logs without trace context."
 ---
 
-# Instrument OpenTelemetry
+# Instrument a service with OpenTelemetry for Altertable
 
-Use the pasted assessment to locate the request or job it describes. Verify each reported gap against the checkout before editing.
+Find the code that handles the request or job the user wants to see in Altertable. For example, if Cousteau reports that a checkout trace stops at a queue, inspect the code that enqueues the job and the worker that processes it.
 
-## Inspect the path
+## Check what the service sends to Altertable
 
-1. Follow the service entry point through SDK initialization. Check installed versions, auto-instrumentation, logger integration, and the exporter or Collector configuration used by that deployment.
-2. Trace the assessed operation from caller to handler or producer to worker. Check which spans the framework already emits, where context is active, and where the operation becomes hard to follow.
-3. Identify the confirmed gap and its call site. Skip findings already covered or inapplicable to this service. If the path is already instrumented, check sampling and export before adding code.
+1. Find where the service initializes the OpenTelemetry SDK. Check the installed version, framework auto-instrumentation, logger integration, and exporter. If the service sends to a Collector, check where the Collector forwards each signal.
+2. Compare each reported gap with what the code already emits. If the expected span already exists in local output, check sampling, Collector filters, and export configuration before adding another span.
+3. Confirm the OpenTelemetry catalog is enabled in the intended Altertable environment. At the SDK or Collector that exports to Altertable, use OTLP/HTTP. The trace endpoint is `https://api.altertable.ai/v1/traces` and the log endpoint is `https://api.altertable.ai/v1/logs`. Configure HTTP Basic Auth with that environment's lakehouse credentials from server-side secret storage. Reuse working exporters and preserve other destinations. See [Configure an exporter](https://altertable.ai/docs/opentelemetry/setup).
 
-## Implement the confirmed change
+## Fix the gap on that path
 
-- **Propagation.** At an uncovered boundary, use the configured propagator to inject the active context into outbound headers or message metadata. Extract it on receipt and activate it for the handler. Reuse framework instrumentation where it already handles either side.
-- **Spans.** Wrap the missing operation with the existing tracer. Use a stable operation name and low-cardinality attributes. End the span on every exit and record failures while preserving the application's error handling.
-- **Correlated logs.** Emit the relevant structured log while the span is active. Use the logger's OpenTelemetry integration to populate the record's `trace_id` and `span_id`. Keep credentials, raw payloads, and personal data out of telemetry.
+- **Broken trace propagation.** Use the SDK propagator to inject the active context into outgoing request headers or message metadata. Extract and activate that context in the receiving handler. Reuse any injection or extraction the framework already performs.
+- **Missing span.** Use the service's tracer to wrap the operation. Give the span a stable name, record its outcome, and end it on every exit while preserving application error handling.
+- **Logs without trace context.** Use the logger's OpenTelemetry integration and emit the log while the span is active so the exported record carries its `trace_id` and `span_id`. Keep credentials, raw payloads, and personal data out of telemetry.
 
-If export to Altertable needs configuration, reuse the existing SDK or Collector and preserve other destinations. Confirm OpenTelemetry is enabled in the target environment. Use OTLP/HTTP with that environment's lakehouse Basic Auth credentials in server-side secret configuration. See [Configure an exporter](https://altertable.ai/docs/opentelemetry/setup).
+## Verify one run in Altertable
 
-## Verify the change
+Exercise the changed path in a test environment. Find that run in Altertable by service and time window, then use its trace ID to check the signal you changed.
 
-Exercise the changed path with a known request or job in a test environment and inspect its emitted telemetry. For a parent-child relationship, confirm both spans share a trace ID and the child's parent ID matches the upstream span ID. For linked work, verify the expected span link. For a new span, check its operation and outcome. For a correlated log, match both IDs to the active span.
+- In `opentelemetry.main.spans`, check the new span's name and outcome. For propagation, confirm the downstream span shares the trace ID and its `parent_span_id` matches the sending span's `span_id`, or verify the expected span link for linked work.
+- In `opentelemetry.main.logs`, confirm the test log's `trace_id` and `span_id` match the span that was active when the application logged the event.
 
-When Altertable access is available, look up that run by service, time window, and trace ID in `opentelemetry.main.spans` or `opentelemetry.main.logs`. If only a local test exporter is available, report what it captured and flag end-to-end delivery as unverified. Use `investigate-opentelemetry` for investigations of collected telemetry.
+If you can only exercise the path locally, inspect the test exporter's records and report that delivery to Altertable still needs verification. Use `investigate-opentelemetry` to investigate telemetry already collected.
