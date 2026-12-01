@@ -18,7 +18,9 @@ Use `query-altertable` to find and verify data, and `analyze-product-behavior` f
 ## Workflow
 
 1. Call `create_sandbox`. Its CLI is authenticated for the current environment. Run commands with `run_sandbox_command`; check `altertable app --help`. Keep the source in `/workspace/app/index.tsx` and run the app commands below from `/workspace/app`.
-2. Read the SDK reference below. For a new app, copy its hosted starter and replace the sample content and queries; keep its client, styles, and mounting code. For an edit, retrieve the saved `index_tsx` with `read_resource` on `altertable://ontology/entities/<slug>`. Edit the working file in place throughout the task.
+2. Read the SDK reference below, then get the source. Edit the working file in place throughout the task.
+   - New app: copy the hosted starter and replace the sample content and queries; keep its client, styles, and mounting code.
+   - Existing app: run `altertable --agent app pull <slug> --file index.tsx` before changing anything, even if you saw the app earlier, since it may have been edited since. Never rebuild it from a starter or memory.
 3. Confirm tables and columns with `get_catalog`. Run every declared query with `query_lakehouse` under a small `LIMIT` before using it.
 4. Run `altertable --agent app validate --file index.tsx`. Fix errors and revalidate; review warnings.
 5. Save only when requested: `altertable --agent app publish --title <title> --file index.tsx` for a new app, or `altertable --agent app update <slug> --file index.tsx` for an edit. Match metadata to `defineDataApp`. Validation or preview alone does not authorize saving.
@@ -33,7 +35,7 @@ Read `AGENTS.md`, `docs/hosted-apps.md`, and the selected starter. Open linked g
 
 ## MCP fallback
 
-If sandbox tools or a CLI operation are unavailable, use `validate_data_app` with the complete source until `errors` is empty, then `create_data_app` or `update_data_app` for an authorized save. Keep the same starter, query checks, and runtime verification. If saving is unavailable or not permitted, return the validated source.
+If sandbox tools or a CLI operation are unavailable, read an existing app's saved `index_tsx` with `read_resource` on `altertable://ontology/entities/<slug>`, use `validate_data_app` with the complete source until `errors` is empty, then `create_data_app` or `update_data_app` for an authorized save. Keep the same starter, query checks, and runtime verification. If saving is unavailable or not permitted, return the validated source.
 
 ## Guardrails
 

@@ -19,7 +19,9 @@ Choose the content and local starter from [Data-app use cases](../build-data-app
 Pass the same `--profile <profile>` to every `altertable` command.
 
 1. Run `altertable profile show` to confirm the organization and environment, and `altertable app --help` for available commands.
-2. New app: `altertable app create <name> --dir <path>`. Adapt the selected starter's app content while keeping the scaffold's generated identity, scope, and configuration. Do not assume a starter-selection flag exists; check the CLI help. Existing app: read its source first.
+2. Get the source.
+   - New app: `altertable app create <name> --dir <path>`. Adapt the selected starter's app content while keeping the scaffold's generated identity, scope, and configuration. Do not assume a starter-selection flag exists; check the CLI help.
+   - Existing hosted app: download its current source with `altertable app pull <slug> --file <path>` before changing anything.
 3. Write the app and verify its queries against live data. Define check inputs that exercise those queries.
 4. Run `altertable app check --dir <path>`, then again with `--lakehouse` to run against live data. Fix failures until both pass.
 5. Run `altertable app dev --dir <path>`.
