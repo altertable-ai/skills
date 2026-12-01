@@ -29,7 +29,7 @@
   "interface": {
     "displayName": "Altertable",
     "shortDescription": "Use Altertable data, analytics, ingestion, data apps, and automation from ChatGPT and Codex.",
-    "longDescription": "Connect ChatGPT and Codex to Altertable. Agents get skills plus MCP access to explore catalogs, run SQL, ingest data, and work with data apps, product analytics, automation, and findings on the same governed data your team uses. Coding agents can also instrument services with OpenTelemetry.",
+    "longDescription": "Connect ChatGPT and Codex to Altertable. Use skills and MCP tools to explore catalogs, run SQL, ingest data, and send application traces and logs to Altertable with OpenTelemetry. Build data apps, analyze product usage, automate tasks, and review findings using your team's governed data.",
     "developerName": "Altertable",
     "category": "Data & Analytics",
     "websiteURL": "https://altertable.ai",
