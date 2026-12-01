@@ -1,7 +1,7 @@
 {
   "name": "altertable",
   "version": "1.15.0",
-  "description": "Use Altertable with ChatGPT and Codex to query and ingest data, build data apps, automate tasks, and review findings. Instrument your code with Product Analytics or OpenTelemetry.",
+  "description": "Give ChatGPT and Codex governed access to Altertable for querying, ingestion, product analytics, data apps, automation, and findings.",
   "author": {
     "name": "Altertable",
     "url": "https://github.com/altertable-ai"
@@ -29,7 +29,7 @@
   "interface": {
     "displayName": "Altertable",
     "shortDescription": "Use Altertable data, analytics, ingestion, data apps, and automation from ChatGPT and Codex.",
-    "longDescription": "Instrument your code with Product Analytics or OpenTelemetry. Use Altertable skills and MCP tools to query governed data, build data apps, automate tasks, and review findings.",
+    "longDescription": "Connect ChatGPT and Codex to Altertable. Agents get skills plus MCP access to explore catalogs, run SQL, ingest data, instrument code with Product Analytics or OpenTelemetry, and work with data apps, product analytics, automation, and findings on the same governed data your team uses.",
     "developerName": "Altertable",
     "category": "Data & Analytics",
     "websiteURL": "https://altertable.ai",

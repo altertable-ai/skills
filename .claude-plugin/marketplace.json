@@ -4,13 +4,13 @@
     "name": "Altertable"
   },
   "metadata": {
-    "description": "Use Altertable with Claude to query and ingest data, build data apps, automate tasks, and review findings. Instrument your code with Product Analytics or OpenTelemetry.",
+    "description": "Give Claude governed access to Altertable for querying, ingestion, product analytics, data apps, automation, and findings.",
     "version": "1.15.0"
   },
   "plugins": [
     {
       "name": "altertable",
-      "description": "Use Altertable with Claude to query and ingest data, build data apps, automate tasks, and review findings. Instrument your code with Product Analytics or OpenTelemetry.",
+      "description": "Give Claude governed access to Altertable for querying, ingestion, product analytics, data apps, automation, and findings.",
       "source": "./plugins/altertable",
       "version": "1.15.0"
     }
