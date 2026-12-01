@@ -2,7 +2,7 @@
   "name": "altertable",
   "displayName": "Altertable",
   "version": "1.15.0",
-  "description": "Give Cursor governed access to Altertable for querying, ingestion, product analytics, OpenTelemetry instrumentation, data apps, automation, and findings.",
+  "description": "Use Altertable with Cursor to query and ingest data, build data apps, automate tasks, and review findings. Instrument your code with Product Analytics or OpenTelemetry.",
   "author": {
     "name": "Altertable"
   },
