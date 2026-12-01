@@ -79,20 +79,12 @@ uv run pre-commit run --all-files
     <description>Delegates analytical questions and follow-up investigations to the Altertable Agent. Use as the default fast path for questions about connected data, metrics, changes, causes, or recommendations when exact SQL control is unnecessary.</description>
   </skill>
   <skill>
-    <name>build-dashboards</name>
-    <description>Creates and updates persistent Altertable Dashboards composed of Insights, text, sections, variables, and grid positions. Use only when the user requests an Altertable-hosted dashboard or changes to an existing Altertable Dashboard; do not use for generic or client-native dashboards, reports, or visualizations.</description>
-  </skill>
-  <skill>
     <name>build-data-app</name>
-    <description>Creates, updates, and deletes Altertable-hosted data apps through MCP (beta), including Finding explorations and metric illustrations. Use by default for any Altertable data app request; use build-local-data-app only when the user explicitly wants local development or a CLI scaffold.</description>
-  </skill>
-  <skill>
-    <name>build-insights</name>
-    <description>Renders, creates, updates, and explains Altertable Insights. Use only when the user explicitly requests an Altertable Insight or asks to work on an existing one; do not use for generic or client-native charts, analyses, reports, or visualizations.</description>
+    <description>Creates, updates, and deletes Altertable-hosted data apps through MCP. Use by default for any Altertable data app request; use build-local-data-app only when the user explicitly wants local development or a CLI scaffold.</description>
   </skill>
   <skill>
     <name>build-local-data-app</name>
-    <description>Builds and runs Altertable data apps locally with the CLI (beta). Use only when the user explicitly wants local development or a CLI scaffold; use build-data-app for any other Altertable data app request.</description>
+    <description>Builds and runs Altertable data apps locally with the CLI. Use only when the user explicitly wants local development or a CLI scaffold; use build-data-app for any other Altertable data app request.</description>
   </skill>
   <skill>
     <name>configure-tasks</name>
@@ -112,7 +104,7 @@ uv run pre-commit run --all-files
   </skill>
   <skill>
     <name>manage-knowledge</name>
-    <description>Searches and maintains Altertable memories, knowledge entries, repository context, and semantic-model descriptions. Use when reusable business context, definitions, preferences, or model documentation should guide future agent work.</description>
+    <description>Searches and maintains Altertable memories, knowledge entries, and repository context, and interviews users to capture business context. Use when reusable business context, definitions, or preferences should guide future agent work, or when the user wants to write down business context or teach the agent about their data.</description>
   </skill>
   <skill>
     <name>query-altertable</name>
