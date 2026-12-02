@@ -108,6 +108,6 @@ When no governed metric fits a business question that will come back, create a s
 1. Inspect the source tables with `get_catalog`. Confirm every declared primary key is actually unique: a false key silently breaks fan-out protection.
 2. Write `CREATE SEMANTIC VIEW` with fully qualified sources, many-to-one relationships, and one metric per business definition. Declare `TIME (<column>)` on fact tables to get `metric_time.day` / `week` / `month` / `quarter` / `year` and a default `dimension` for transforms.
 3. Add a `COMMENT` and `WITH SYNONYMS` to the view and its members so later agents and users can find them.
-4. Run it with `query_lakehouse` and reuse the returned `session_id`. Query the new view and compare one result with a hand-written aggregate before relying on it.
+4. Run it with `query_lakehouse` to validate the definition. The view exists only for that call: a later call cannot query it.
 
 Confirm the view name and metric definitions with the user before creating it. Never replace an existing view with `CREATE OR REPLACE` unless the user asked to change it.
