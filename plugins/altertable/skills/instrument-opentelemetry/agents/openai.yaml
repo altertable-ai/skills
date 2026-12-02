@@ -1,0 +1,3 @@
+interface:
+  display_name: "Instrument OpenTelemetry"
+  short_description: "Send OpenTelemetry traces and correlated logs to Altertable"

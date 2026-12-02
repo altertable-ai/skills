@@ -40,3 +40,9 @@ def test_build_skills_table_escapes_pipes_so_rows_stay_intact(sync):
     # then
     assert r"Inspects tables \| views" in table
     assert len(table.splitlines()) == 3
+
+
+def test_portfolio_exposes_both_opentelemetry_workflows(sync):
+    skills = dict(sync.collect_skills(sync.SKILLS_DIR))
+
+    assert {"instrument-opentelemetry", "investigate-opentelemetry"} <= skills.keys()
