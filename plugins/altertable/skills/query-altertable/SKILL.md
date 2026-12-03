@@ -25,15 +25,20 @@ Never infer a table or column from a plausible name. Fully qualify data as `cata
 ## Execute Deliberately
 
 1. Write DuckDB SQL using only inspected identifiers. SELECT only the columns the question named. Do not project anything they did not ask for.
-2. Always write `AS` before column and table aliases. DuckDB rejects a bare alias that is a keyword, and common names such as `cost`, `name`, `value`, `type`, `year`, `rows`, `first`, and `last` are keywords.
+2. Always write `AS` before column and table aliases. DuckDB rejects a bare alias that is a keyword, and common names such as `cost`, `name`, `value`, `type`, `year`, `rows`, `first`, and `last` are keywords. Even with `AS`, never name an alias or CTE `at` or `asof`: `ORDER BY at` and `WITH asof AS (...)` fail with a syntax error.
 3. Cast every named parameter explicitly, as in `$member::VARCHAR` and `$org::VARCHAR`. DuckDB cannot always infer their types. Bind them through `query_lakehouse` `params`.
 4. Parenthesize `->>` before `=`. `properties->>'x' = $org` is misparsed because `->>` binds next to `=`. Write `(properties->>'x') = $org::VARCHAR`.
-5. Quote a JSON key that starts with `$` or contains `.` or `[`. DuckDB reads `$` as the JSONPath root, so `properties->>'$utm_source'` fails with `JSON path error near 'utm_source'`. Write `json_extract_string(properties, '$."$utm_source"')`.
-6. Name every `GROUP BY` column when that `SELECT` also uses `QUALIFY`. `GROUP BY ALL` in that query fails with `Combining QUALIFY with GROUP BY ALL is not supported yet`.
-7. Add explicit time bounds and a small `LIMIT` during exploration.
-8. Use `validate_sql` when binding or syntax is uncertain.
-9. Use `explain_sql` before a potentially expensive scan or join. Queries run under a default timeout, and scanning too much data can reach it. On a timeout, narrow the time window, filters, or projected columns instead of rerunning the same statement.
-10. Run the statement with `query_lakehouse`.
+5. Cast a VARIANT column, such as OpenTelemetry `attributes`, to JSON before `->>` or a JSON function. `attributes->>'k'` and `json_keys(attributes)` fail with `Malformed JSON`. Write `attributes::JSON->>'k'` and `json_keys(attributes::JSON)`, or `variant_extract(attributes, 'k')`.
+6. Quote a JSON key that starts with `$` or contains `.` or `[`. DuckDB reads `$` as the JSONPath root, so `properties->>'$utm_source'` fails with `JSON path error near 'utm_source'`. Write `json_extract_string(properties, '$."$utm_source"')`.
+7. Name every `GROUP BY` column when that `SELECT` also uses `QUALIFY`. `GROUP BY ALL` in that query fails with `Combining QUALIFY with GROUP BY ALL is not supported yet`.
+8. Cast a `TIMESTAMP WITH TIME ZONE` to `TIME` through `AT TIME ZONE`. `ts::TIME` fails with `Unimplemented type for cast (TIMESTAMP WITH TIME ZONE -> TIME)`. Write `(ts AT TIME ZONE 'UTC')::TIME`.
+9. Replace `LIKE ANY (...)` and `ILIKE ANY (...)`, which fail with `syntax error at or near "ANY"`. Write `regexp_matches(s, 'a|b', 'i')` or OR the `ILIKE` terms.
+10. Parenthesize a cast before slicing it. `x::VARCHAR[1:8]` fails with `Subscript/slice cannot be applied directly after a cast operator`. Write `(x::VARCHAR)[1:8]`.
+11. Write lambdas as `lambda x: x * 2`. The arrow form `x -> x * 2` fails with `Deprecated lambda arrow (->) detected`.
+12. Add explicit time bounds and a small `LIMIT` during exploration.
+13. Use `validate_sql` when binding or syntax is uncertain.
+14. Use `explain_sql` before a potentially expensive scan or join. Queries run under a default timeout, and scanning too much data can reach it. On a timeout, narrow the time window, filters, or projected columns instead of rerunning the same statement.
+15. Run the statement with `query_lakehouse`.
 
 Do not turn a read request into DDL or data modification. Mutating SQL requires explicit user intent and read-write access.
 
