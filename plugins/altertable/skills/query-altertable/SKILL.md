@@ -24,18 +24,26 @@ Never infer a table or column from a plausible name. Fully qualify data as `cata
 
 ## Execute Deliberately
 
-1. Write DuckDB SQL using only inspected identifiers. SELECT only the columns the question named. Do not project anything they did not ask for.
-2. Always write `AS` before column and table aliases. DuckDB rejects a bare alias that is a keyword, and common names such as `cost`, `name`, `value`, `type`, `year`, `rows`, `first`, and `last` are keywords.
-3. Cast every named parameter explicitly, as in `$member::VARCHAR` and `$org::VARCHAR`. DuckDB cannot always infer their types. Bind them through `query_lakehouse` `params`.
-4. Parenthesize `->>` before `=`. `properties->>'x' = $org` is misparsed because `->>` binds next to `=`. Write `(properties->>'x') = $org::VARCHAR`.
-5. Quote a JSON key that starts with `$` or contains `.` or `[`. DuckDB reads `$` as the JSONPath root, so `properties->>'$utm_source'` fails with `JSON path error near 'utm_source'`. Write `json_extract_string(properties, '$."$utm_source"')`.
-6. Name every `GROUP BY` column when that `SELECT` also uses `QUALIFY`. `GROUP BY ALL` in that query fails with `Combining QUALIFY with GROUP BY ALL is not supported yet`.
-7. Add explicit time bounds and a small `LIMIT` during exploration.
-8. Use `validate_sql` when binding or syntax is uncertain.
-9. Use `explain_sql` before a potentially expensive scan or join. Queries run under a default timeout, and scanning too much data can reach it. On a timeout, narrow the time window, filters, or projected columns instead of rerunning the same statement.
-10. Run the statement with `query_lakehouse`.
+1. Write DuckDB SQL using only inspected identifiers, and avoid the known DuckDB errors below. SELECT only the columns the question named. Do not project anything they did not ask for.
+2. Add explicit time bounds and a small `LIMIT` during exploration.
+3. Use `validate_sql` when binding or syntax is uncertain.
+4. Use `explain_sql` before a potentially expensive scan or join. Queries run under a default timeout, and scanning too much data can reach it. On a timeout, narrow the time window, filters, or projected columns instead of rerunning the same statement.
+5. Run the statement with `query_lakehouse`.
 
 Do not turn a read request into DDL or data modification. Mutating SQL requires explicit user intent and read-write access.
+
+## Avoid Known DuckDB Errors
+
+- Always write `AS` before column and table aliases. DuckDB rejects a bare alias that is a keyword, and common names such as `cost`, `name`, `value`, `type`, `year`, `rows`, `first`, and `last` are keywords. Even with `AS`, never name an alias or CTE `at` or `asof`: `ORDER BY at` and `WITH asof AS (...)` fail with a syntax error.
+- Cast every named parameter explicitly, as in `$member::VARCHAR` and `$org::VARCHAR`. DuckDB cannot always infer their types. Bind them through `query_lakehouse` `params`.
+- Parenthesize `->>` before `=`. `properties->>'x' = $org` is misparsed because `->>` binds next to `=`. Write `(properties->>'x') = $org::VARCHAR`.
+- Read a VARIANT column, such as OpenTelemetry `attributes`, with `variant_extract(attributes, 'k')`. `attributes->>'k'` and `json_keys(attributes)` fail with `Malformed JSON`. Cast to JSON only for a JSON function, as in `json_keys(attributes::JSON)`, because the cast is much slower.
+- Quote a JSON key that starts with `$` or contains `.` or `[`. DuckDB reads `$` as the JSONPath root, so `properties->>'$utm_source'` fails with `JSON path error near 'utm_source'`. Write `json_extract_string(properties, '$."$utm_source"')`.
+- Name every `GROUP BY` column when that `SELECT` also uses `QUALIFY`. `GROUP BY ALL` in that query fails with `Combining QUALIFY with GROUP BY ALL is not supported yet`.
+- Cast a `TIMESTAMP WITH TIME ZONE` to `TIME` through `AT TIME ZONE`. `ts::TIME` fails with `Unimplemented type for cast (TIMESTAMP WITH TIME ZONE -> TIME)`. Write `(ts AT TIME ZONE 'UTC')::TIME`.
+- Replace `LIKE ANY (...)` and `ILIKE ANY (...)`, which fail with `syntax error at or near "ANY"`. Write `regexp_matches(s, 'a|b', 'i')` or OR the `ILIKE` terms.
+- Parenthesize a cast before slicing it. `x::VARCHAR[1:8]` fails with `Subscript/slice cannot be applied directly after a cast operator`. Write `(x::VARCHAR)[1:8]`.
+- Write lambdas as `lambda x: x * 2`. The arrow form `x -> x * 2` fails with `Deprecated lambda arrow (->) detected`.
 
 ## Keep Results Small
 
