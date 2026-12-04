@@ -1,7 +1,7 @@
 ---
 name: manage-knowledge
 compatibility: Requires Altertable MCP server; knowledge writes require read-write access
-description: "Searches and maintains Altertable memories, knowledge entries, and repository context, and interviews users to capture business context. Use when reusable business context, definitions, or preferences should guide future agent work, or when the user wants to write down business context or teach the agent about their data."
+description: "Searches and maintains Altertable memories, knowledge entries, and repository context, and interviews users to capture business context. Use when reusable business context, definitions, or preferences should guide future agent work, when the user wants to write down business context or teach the agent about their data, or when a knowledge gap memory or Finding needs resolving."
 metadata:
   author: Altertable
   requires: "altertable-mcp"
@@ -37,6 +37,15 @@ Attach the source and related entities when available so the memory can be retri
 `create_knowledge` and `update_knowledge` require explicit human intent. The title and content must be text the human supplied, text fetched verbatim from a source they explicitly identified, or a draft they approved unchanged (below).
 
 Otherwise never summarize, synthesize, translate, reformat, or infer organization-wide knowledge for these tools. If scope, title, source, or exact content is unclear, ask before writing. Prefer a repository sync when the maintained source already lives in version control.
+
+## Resolve Knowledge Gaps
+
+When the conversation starts from a memory tagged `knowledge-gap`, or from a Finding that rests on missing or wrong knowledge, the user has opened it to resolve the gap, so Capture Business Context applies without a further offer. Treat the recorded assumption as a claim to check, not a fact.
+
+1. Verify first: query the data and run `search_entities` for existing knowledge. If the gap is already answered or the assumption holds, say so and stop.
+2. Ask the user only what the data cannot settle, quoting the recorded question and assumption.
+3. After their answer, show the draft and follow the approval flow below. Prefer `update_knowledge` on a matching entry over a duplicate. Never write the assumption itself.
+4. An entry with a `knowledge_repository_slug` cannot be edited. Read that entity for `provider`, `repo_full_name` and `branch` (`null` means `HEAD`). Show the proposed text with its file link, `https://github.com/{repo_full_name}/blob/{branch}/{source_path}` on GitHub, or the repository, branch and `source_path` on other hosts. Offer `create_pull_request` only if that tool is available.
 
 ## Capture Business Context
 
