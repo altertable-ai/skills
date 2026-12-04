@@ -36,7 +36,15 @@ Attach the source and related entities when available so the memory can be retri
 
 `create_knowledge` and `update_knowledge` require explicit human intent. The title and content must be text the human supplied, text fetched verbatim from a source they explicitly identified, or a draft they approved unchanged (below).
 
-Otherwise never summarize, synthesize, translate, reformat, or infer organization-wide knowledge for these tools. If scope, title, source, or exact content is unclear, ask before writing. Prefer a repository sync when the maintained source already lives in version control.
+Otherwise never summarize, synthesize, translate, reformat, or infer organization-wide knowledge for these tools. If scope, title, source, or exact content is unclear, ask before writing. Prefer a knowledge repository when the maintained source already lives in git.
+
+## Knowledge Repositories
+
+An entry with a `knowledge_repository_slug` is synced from a git repository.
+
+- **Read-only:** do not change it with `update_knowledge` or work around that with `create_knowledge`. Change the repository at or under `source_path`: open a pull request if you can, otherwise give the user the change.
+- **Sync:** daily or when a user clicks **Sync now** in the app, never on push. Check the entry content before saying a recent commit is available.
+- **Missing file:** only Markdown, text and PDF files sync as their own entries. To check the rest, search `search_entities` with `node_types: ["knowledge_repository"]` and the `repo_full_name` from `list_repositories`, then read the match for `branch` (`null` is the default branch), `exclude_patterns` and `knowledge_entry_slugs`.
 
 ## Capture Business Context
 
