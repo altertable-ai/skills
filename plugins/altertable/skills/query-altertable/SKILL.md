@@ -22,6 +22,10 @@ For business metrics and KPIs, start with `list_semantic_metrics`. When a metric
 
 Never infer a table or column from a plausible name. Fully qualify data as `catalog.schema.table` so environment defaults cannot redirect a query.
 
+Before relying on what a table means (its rows, codes, or business definition), check that team knowledge covers it: `search_entities` with `query: "schema.table"`, `node_types: ["knowledge_entry", "semantic_metric"]` and `lexical_only: true`. Read a hit through its `resource_uri` before relying on it. No hit is a gap: do not infer the meaning, say it is unknown, and ask the user when you can. Memories and table descriptions never count as coverage.
+
+When the user corrects a business fact or definition in your answer (not a presentation preference), offer once to save it. First run `search_entities` with `node_types: ["knowledge_entry"]` and the same `schema.table`: call `update_knowledge` on an entry that already covers it, otherwise `create_knowledge`, after the user approves the text as `manage-knowledge` describes. Write each table it concerns as `schema.table` in the entry so the next search finds it.
+
 ## Execute Deliberately
 
 1. Write DuckDB SQL using only inspected identifiers, and avoid the known DuckDB errors below. SELECT only the columns the question named. Do not project anything they did not ask for.
