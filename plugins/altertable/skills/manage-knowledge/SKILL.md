@@ -58,6 +58,7 @@ Use this only when the user asks to write down or update business context or to 
    4. Defaults: currency, timezone, fiscal calendar, and the date range when none is given.
    5. Internal terms and acronyms that never appear in the schema.
    6. What the codes, units, NULLs and sentinel values mean in the columns you profiled, quoting the values `profile_columns` returned.
+   7. The targets, limits and deadlines the team tracks, each with its number, its start and end as calendar dates, and whether it repeats.
 3. If the user does not know an answer, leave it out.
 4. Do not ask which tables to prefer or avoid. Point the user to marking tables Verified or Excluded in the Catalog.
 
