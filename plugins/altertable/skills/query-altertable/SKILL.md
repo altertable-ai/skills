@@ -69,3 +69,12 @@ Altertable extends DuckDB with operators and catalog features for event streams,
 Use `search_docs` when you need detailed syntax or semantics, especially for beta operators and persistent catalog changes.
 
 Federated SQL can join Altertable catalogs and external connections in one DuckDB statement. Fully qualify each relation and confirm join-key uniqueness before trusting row counts or aggregates.
+
+## Check Whether Data Changed
+
+Altertable catalogs are backed by DuckLake, which records every committed transaction as a snapshot. Use that snapshot history to tell whether data changed: row counts and the latest timestamp miss in-place updates and rewrites.
+
+- `SELECT snapshot_id, snapshot_time, changes FROM <catalog>.snapshots() WHERE snapshot_time > <since>` lists each commit. `changes` maps each kind of change to table IDs; map them to names with `ducklake_table_info('<catalog>')`. Compaction entries such as `merge_adjacent` change no data.
+- For row-level inserts, updates and deletes, `ducklake_table_changes('<catalog>', '<schema>', '<table>', <start>, <end>)` works in any schema; the shorter `<catalog>.table_changes('<table>', ...)` only finds tables in the `main` schema. Give both bounds the same type: snapshot IDs or timestamps.
+
+External connections have no snapshots, and snapshot retention limits how far back either method reaches.
