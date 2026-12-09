@@ -22,9 +22,9 @@ For business metrics and KPIs, start with `list_semantic_metrics`. When a metric
 
 Never infer a table or column from a plausible name. Fully qualify data as `catalog.schema.table` so environment defaults cannot redirect a query.
 
-Before relying on what a table means (its rows, codes, or business definition), check once that team knowledge covers it: `search_entities` with `query: "catalog.schema.table or schema.table or table"`, `node_types: ["knowledge_entry", "semantic_metric"]` and `limit: 20`. Read each hit whose title or snippet names the table with `read_resource` on its `resource_uri`. It is covered only if an entry or metric you read defines what you rely on for this exact table, not a similarly named one. Otherwise do not infer the meaning: say it is unknown and ask the user. Memories and table descriptions never count as coverage.
+Before relying on what a table means (rows, codes, business definition), check once for team knowledge: `search_entities` with `query: "catalog.schema.table or schema.table or table"`, `node_types: ["knowledge_entry", "semantic_metric"]`, `limit: 20`. Read hits naming the table with `read_resource`. Only an entry or metric that defines this exact table counts; memories and table descriptions never do. Without one, do not infer: say the meaning is unknown and ask the user.
 
-When the user corrects a business fact or definition in your answer (not a presentation preference), offer once to save it as `manage-knowledge` describes, starting from the entries that search found. Write each table as `catalog.schema.table`.
+When the user corrects a business fact or definition (not a presentation preference), offer once to save it as `manage-knowledge` describes, starting from the entries found. Write tables as `catalog.schema.table`.
 
 ## Execute Deliberately
 
