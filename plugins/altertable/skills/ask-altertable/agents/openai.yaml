@@ -1,3 +1,3 @@
 interface:
-  display_name: "Ask Altertable"
+  display_name: "Ask the Altertable Agent"
   short_description: "Delegate analytical questions to the Altertable Agent"
