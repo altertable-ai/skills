@@ -1,7 +1,7 @@
 ---
 name: query-altertable
 compatibility: Requires Altertable MCP server
-description: "Inspects Altertable catalogs and runs controlled DuckDB SQL across managed and external data. Use for exact queries, raw results, schema inspection, federated joins, query validation, plans, or optimization."
+description: "Inspects Altertable catalogs and runs controlled DuckDB SQL across managed and external data. Use for exact queries, raw results, schema inspection, federated joins, table lineage, query validation, plans, or optimization."
 metadata:
   author: Altertable
   requires: "altertable-mcp"
@@ -78,3 +78,11 @@ Altertable catalogs are backed by DuckLake, which records every committed transa
 - For row-level inserts, updates and deletes, `ducklake_table_changes('<catalog>', '<schema>', '<table>', <start>, <end>)` works in any schema; the shorter `<catalog>.table_changes('<table>', ...)` only finds tables in the `main` schema. Give both bounds the same type: snapshot IDs or timestamps.
 
 External connections have no snapshots, and snapshot retention limits how far back either method reaches.
+
+## Follow Lineage
+
+A table or view can carry a `lineage` tag whose JSON `inputs` list its direct parents, in the shape of OpenLineage's [Lineage Dataset Facet](https://openlineage.io/docs/spec/facets/dataset-facets/lineage). A `relation` input names a parent's `catalog`, `schema` and `table`. Empty `inputs` means no parents. No tag means unknown, not none. Skip kinds and keys you do not know.
+
+- **Current lineage in SQL:** read `tags['lineage']` from `duckdb_tables()` and `duckdb_views()`. To walk every hop in one query, run the walk in [lineage](references/lineage.md).
+- **Past lineage:** DuckLake keeps each tag value with the snapshots it was valid in. Read it as of a time with [lineage](references/lineage.md#at-a-past-time).
+- **In the graph:** find a table's slug (`TBL-...`) with `search_entities` (`node_types: ["table"]`) or `get_catalog`, then call `get_neighbors` on it with `node_types: ["table"]`. A `structural` link between two tables is a lineage link: `direction: "out"` returns the parents and `"in"` the children. Each call returns one hop: use it for a table's direct parents or children, and the SQL walk for anything deeper. The graph is synced from the tag, so it can lag behind it.
