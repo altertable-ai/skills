@@ -1,7 +1,7 @@
 ---
 name: query-altertable
 compatibility: Requires Altertable MCP server
-description: "Inspects Altertable catalogs and runs controlled DuckDB SQL across managed and external data. Use for exact queries, raw results, schema inspection, federated joins, query validation, plans, or optimization."
+description: "Inspects Altertable catalogs and runs controlled DuckDB SQL across managed and external data. Use for exact queries, raw results, schema inspection, federated joins, table lineage, query validation, plans, or optimization."
 metadata:
   author: Altertable
   requires: "altertable-mcp"
@@ -78,3 +78,11 @@ Altertable catalogs are backed by DuckLake, which records every committed transa
 - For row-level inserts, updates and deletes, `ducklake_table_changes('<catalog>', '<schema>', '<table>', <start>, <end>)` works in any schema; the shorter `<catalog>.table_changes('<table>', ...)` only finds tables in the `main` schema. Give both bounds the same type: snapshot IDs or timestamps.
 
 External connections have no snapshots, and snapshot retention limits how far back either method reaches.
+
+## Follow Lineage
+
+A table or view can carry a `lineage` tag with its direct inputs.
+
+- For current lineage, pass the table's `entity_slug` from `search_entities` (`node_types: ["table"]`) as `slug` to `get_lineage`. If you know the catalog and table name, `get_catalog` returns the table's `slug` with `tables: [name]` and `level: full`. The walk follows readable tables still in the lakehouse at any depth in either direction. The catalog index can lag the latest build. Each row's `inputs` lists the slugs of direct inputs in the result. An empty list means none appear. An omitted field means unknown inputs.
+- To inspect one table's immediate neighbors, read its table resource for direct `inputs` and `consumers`.
+- Use the [lineage SQL examples](references/lineage.md) to follow current inputs and consumers, inspect the upstream graph dbt recorded at build time, or read a tag at a retained DuckLake snapshot.
