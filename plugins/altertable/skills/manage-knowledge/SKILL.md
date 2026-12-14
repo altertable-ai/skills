@@ -43,7 +43,7 @@ Otherwise never summarize, synthesize, translate, reformat, or infer organizatio
 An entry with a `knowledge_repository_slug` is synced from a git repository.
 
 - **Read-only:** do not change it with `update_knowledge` or work around that with `create_knowledge`. Change the repository at or under `source_path`: open a pull request if you can, otherwise give the user the change.
-- **Sync:** daily or when a user clicks **Sync now** in the app, never on push. Check the entry content before saying a recent commit is available.
+- **Sync:** every hour, on each push to the synced branch, and when a user clicks **Sync now** in the app. Check the entry content before saying a recent commit is available. If it is not there yet, read the repository entity (see **Missing file**): `syncing: true` means a sync is running, and a `last_synced_at` older than the commit means the repository has not synced since.
 - **Missing file:** only Markdown, text and PDF files sync as their own entries. To check the rest, search `search_entities` with `node_types: ["knowledge_repository"]` and the `repo_full_name` from `list_repositories`, then read the match for `branch` (`null` is the default branch), `exclude_patterns` and `knowledge_entry_slugs`.
 
 ## Capture Business Context
