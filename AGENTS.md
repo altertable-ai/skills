@@ -112,7 +112,7 @@ uv run pre-commit run --all-files
   </skill>
   <skill>
     <name>query-altertable</name>
-    <description>Inspects Altertable catalogs and runs controlled DuckDB SQL across managed and external data. Use for exact queries, raw results, schema inspection, federated joins, query validation, plans, or optimization.</description>
+    <description>Inspects Altertable catalogs and runs controlled DuckDB SQL across managed and external data. Use for exact queries, raw results, schema inspection, federated joins, table lineage, query validation, plans, or optimization.</description>
   </skill>
   <skill>
     <name>query-with-chatgpt-data</name>
