@@ -28,7 +28,7 @@ Memories are scoped by environment. Their usefulness is driven by importance, re
 
 ## Create Memories
 
-Use `create_memory` for a high-signal fact, decision, Finding, preference, caveat, or reusable technique that is likely to matter later. Skip routine outcomes and details easily recovered from the schema or data.
+Use `create_memory` for a high-signal fact, decision, preference, caveat, or reusable technique that is likely to matter later. Skip routine outcomes and details easily recovered from the schema or data.
 
 Attach the source and related entities when available so the memory can be retrieved in context. Follow the live schema for optional importance or scope fields; do not manufacture a scoring or decay policy in the skill.
 
