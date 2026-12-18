@@ -10,7 +10,7 @@ metadata:
 
 Build Altertable data apps locally with the CLI, only when the user explicitly wants local development or a CLI scaffold. Use `build-data-app` for any other request, including converting a local app to a hosted one.
 
-Before writing code, read [the data-app AGENTS.md](https://github.com/altertable-ai/data-app/blob/main/AGENTS.md) and its links, then start from the CLI scaffold. Use `query-altertable` to find and verify data, and `analyze-product-behavior` for product analytics metrics.
+Start from the CLI scaffold, and before writing code read its installed `node_modules/@altertable/data-app/AGENTS.md` and links. Use `query-altertable` to find and verify data, and `analyze-product-behavior` for product analytics metrics.
 
 Choose the content and local starter from [Data-app use cases](../build-data-app/references/use-cases.md). Follow the CLI workflow below to build and run the app.
 
