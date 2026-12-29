@@ -10,9 +10,9 @@ metadata:
 
 Build Altertable data apps locally with the CLI, only when the user explicitly wants local development or a CLI scaffold. Use `build-data-app` for any other request, including converting a local app to a hosted one.
 
-Start from the CLI scaffold, and before writing code read its installed `node_modules/@altertable/data-app/AGENTS.md` and links. Use `query-altertable` to find and verify data, and `analyze-product-behavior` for product analytics metrics.
+Use `query-altertable` to find and verify data, and `analyze-product-behavior` for product analytics metrics.
 
-Choose the content and local starter from [Data-app use cases](../build-data-app/references/use-cases.md). Follow the CLI workflow below to build and run the app.
+Use [Data-app use cases](../build-data-app/references/use-cases.md) to select the local starter and follow the shared SDK workflow.
 
 ## Workflow
 
@@ -20,7 +20,7 @@ Pass the same `--profile <profile>` to every `altertable` command.
 
 1. Run `altertable profile show` to confirm the organization and environment, and `altertable app --help` for available commands.
 2. Get the source.
-   - New app: `altertable app create <name> --dir <path>`. Adapt the selected starter's app content while keeping the scaffold's generated identity, scope, and configuration. Do not assume a starter-selection flag exists; check the CLI help.
+   - New app: `altertable app create <name> --dir <path>`. Adapt the selected starter in the scaffold's app-owned files (`app.ts` for queries, `src/operations.ts` for operations, and `src/App.tsx` for views). Keep its generated identity, scope, configuration, local query adapter, and server. Leave installed packages unchanged. Do not assume a starter-selection flag exists; check the CLI help.
    - Existing hosted app: download its current source with `altertable app pull <slug> --file <path>` before changing anything.
 3. Write the app and verify its queries against live data. Define check inputs that exercise those queries.
 4. Run `altertable app check --dir <path>`, then again with `--lakehouse` to run against live data. Fix failures until both pass.

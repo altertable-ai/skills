@@ -48,6 +48,8 @@ jobs:
 
   validate-plugins:
     runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.changes.outputs.release }}
     env:
       DISABLE_AUTOUPDATER: "1"
     steps:
@@ -59,17 +61,64 @@ jobs:
           filters: |
             plugins:
               - '.claude-plugin/**'
-              - 'plugins/altertable/.claude-plugin/**'
+              - 'plugins/altertable/**'
+              - 'scripts/build-claude-marketplace.py'
+              - '.github/workflows/ci.yml'
+              - 'version.txt'
+            release:
+              - 'version.txt'
 
       - name: Install Claude Code
         if: steps.changes.outputs.plugins == 'true'
-        run: npm install --global @anthropic-ai/claude-code@2.1.285
+        run: npm install --global @anthropic-ai/claude-code@2.1.358
 
       - name: Validate Claude plugin manifests
         if: steps.changes.outputs.plugins == 'true'
         run: |
           claude plugin validate plugins/altertable/.claude-plugin/plugin.json --strict
           claude plugin validate .claude-plugin/marketplace.json --strict
+
+      - name: Validate the text-only Claude distribution
+        if: steps.changes.outputs.plugins == 'true'
+        run: |
+          python3 scripts/build-claude-marketplace.py "$RUNNER_TEMP/marketplace"
+          cd "$RUNNER_TEMP/marketplace"
+          claude plugin validate .claude-plugin/marketplace.json --strict
+          claude plugin validate plugins/altertable/.claude-plugin/plugin.json --profile directory
+
+  publish-claude-marketplace:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.validate-plugins.outputs.release == 'true'
+    needs: [lint, test, validate-plugins]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: claude-marketplace
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Update the Claude directory branch
+        run: |
+          version=$(cat version.txt)
+          if [[ "$version" != "$(git show origin/main:version.txt)" ]]; then
+            echo "A newer release has already landed."
+            exit 0
+          fi
+          python3 scripts/build-claude-marketplace.py "$RUNNER_TEMP/marketplace"
+          if git show-ref --verify --quiet refs/remotes/origin/claude-marketplace; then
+            git switch --track origin/claude-marketplace
+            git rm -r -- .claude-plugin plugins/altertable
+          else
+            git switch --orphan claude-marketplace
+          fi
+          cp -R "$RUNNER_TEMP/marketplace/." .
+          git add -- .claude-plugin plugins/altertable
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish Altertable $version for Claude from $GITHUB_SHA"
+          git push origin HEAD:refs/heads/claude-marketplace
 
   test:
     runs-on: ubuntu-latest

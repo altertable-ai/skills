@@ -10,7 +10,7 @@ Guidelines for creating and modifying skills following the [Agent Skills Specifi
 cp -r templates/SKILL_TEMPLATE plugins/altertable/skills/my-new-skill
 ```
 
-Everything under `plugins/altertable/` ships in the plugin. Keep it to Markdown, text, JSON, YAML, and PNG/JPEG/GIF/WebP/ICO files; tooling belongs at the repository root.
+Codex and Cursor ship the full `plugins/altertable/` folder. Keep that folder to Markdown, text, JSON, YAML, and PNG/JPEG/GIF/WebP/ICO files. Tooling belongs at the repository root. The Claude directory gets the [text-only distribution](#claude-directory).
 
 ### 2. Naming Convention
 
@@ -90,6 +90,23 @@ Release Please derives the next version from Conventional Commit PR titles and k
 3. Release Please updates every manifest version, creates the `vMAJOR.MINOR.PATCH` tag, and publishes the GitHub release.
 
 Use `fix:` for patch releases, `feat:` for minor releases, and `!` for major releases. Squash PRs so their Conventional Commit titles become the commits on `main`.
+
+### Claude directory
+
+On a push to `main` that changes `version.txt`, CI validates the plugin and updates the generated `claude-marketplace` branch after tests and lint pass. Make changes on `main` through a PR. Each release removes files that the build no longer includes.
+
+The build keeps the Claude marketplace and plugin manifests, MCP configuration, license, plugin README, and skill Markdown. It omits images, fonts, the icon field, and other clients' metadata so text updates can be reviewed independently of branding. Manage the listing icon in the Claude directory. Keep authoring instructions inside the plugin.
+
+Use a fresh output directory to inspect a build.
+
+```bash
+python3 scripts/build-claude-marketplace.py dist/claude
+cd dist/claude
+claude plugin validate .claude-plugin/marketplace.json --strict
+claude plugin validate plugins/altertable/.claude-plugin/plugin.json --profile directory
+```
+
+The missing icon warning is expected. Once the first release creates the branch, set the existing submission's tracked branch to `claude-marketplace` and keep the path `plugins/altertable`. Saving starts a scan and can cancel a pending publication or appeal.
 
 ## Style Guide
 
