@@ -95,7 +95,7 @@ Use `fix:` for patch releases, `feat:` for minor releases, and `!` for major rel
 
 On a push to `main` that changes `version.txt`, CI validates the plugin and updates the generated `claude-marketplace` branch after tests and lint pass. Make changes on `main` through a PR. Each release removes files that the build no longer includes.
 
-The build keeps the Claude marketplace and plugin manifests, MCP configuration, license, plugin README, and skill Markdown. It omits images, fonts, the icon field, and other clients' metadata so text updates can be reviewed independently of branding. Manage the listing icon in the Claude directory. Keep authoring instructions inside the plugin.
+The build keeps the Claude marketplace and plugin manifests, MCP configuration, license, plugin README, and skill Markdown. It omits images, fonts, the icon field, and other clients' metadata so text updates can be reviewed independently of branding. Manage the listing icon in the Claude directory.
 
 Use a fresh output directory to inspect a build.
 
