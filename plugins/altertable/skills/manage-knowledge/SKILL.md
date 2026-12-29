@@ -43,8 +43,9 @@ Otherwise never summarize, synthesize, translate, reformat, or infer organizatio
 An entry with a `knowledge_repository_slug` is synced from a git repository.
 
 - **Read-only:** do not change it with `update_knowledge` or work around that with `create_knowledge`. Change the repository at or under `source_path`: open a pull request if you can, otherwise give the user the change.
-- **Sync:** daily or when a user clicks **Sync now** in the app, never on push. Check the entry content before saying a recent commit is available.
-- **Missing file:** only Markdown, text and PDF files sync as their own entries. To check the rest, search `search_entities` with `node_types: ["knowledge_repository"]` and the `repo_full_name` from `list_repositories`, then read the match for `branch` (`null` is the default branch), `exclude_patterns` and `knowledge_entry_slugs`.
+- **Generated from code:** when `source_path` is not a Markdown, text or PDF file, Altertable generated the entry from the code there. It can lag that code by days, even after a sync. If the two disagree, trust the code and tell the user: the repository needs no change.
+- **Sync:** hourly, usually also on each push to the synced branch, or when a user clicks **Sync now** in the app. Check the entry content before saying a recent commit is available.
+- **Missing file:** only Markdown, text and PDF files sync as their own entries. A code repository can leave out those written for developers, such as READMEs. For any other missing file, search `search_entities` with `node_types: ["knowledge_repository"]` and the `repo_full_name` from `list_repositories`, then read the match for `branch` (`null` is the default branch), `exclude_patterns` and `knowledge_entry_slugs`.
 
 ## Capture Business Context
 
